@@ -1,0 +1,67 @@
+{
+  "sampleKind": "csv",
+  "sampleFile": "sample.csv",
+  "column": "주소",
+  "sampleCsv": "주소,메모\r\n서울 강남구 역삼동 808,행1\r\n",
+  "sampleValues": [
+    "서울 강남구 역삼동 808"
+  ],
+  "sampleOptions": {
+    "month": "202611"
+  },
+  "mock": {
+    "/rest/geo_standardize": {
+      "matched": true,
+      "normalized": {
+        "full": "서울특별시 강남구 역삼동 808",
+        "roadAddress": "서울특별시 강남구 테헤란로 152",
+        "sido": "서울특별시",
+        "sigungu": "강남구",
+        "eupmyeondong": "역삼동"
+      },
+      "codes": {
+        "pnu": "1168010100108080000",
+        "bjdongCode": "1168010100",
+        "lawdCd": "11680"
+      },
+      "point": {
+        "x": 127.0250516,
+        "y": 37.5043681
+      },
+      "zipcode": "06123",
+      "confidence": "exact",
+      "warnings": [],
+      "cost": 30
+    },
+    "/rest/rtms_trade": {
+      "summary": {
+        "total": 4,
+        "median_amount": 962500000,
+        "median_price_per_sqm": 13160249
+      },
+      "cost": 50
+    }
+  },
+  "expect": {
+    "시군구코드": "11680",
+    "중위 거래가": "962,500,000"
+  },
+  "expectedRows": [
+    {
+      "입력값": "서울 강남구 역삼동 808",
+      "시군구": "강남구",
+      "시군구코드": "11680",
+      "거래 수": 4,
+      "중위 거래가": "962,500,000",
+      "㎡당 중위가": "13,160,249",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/geo_standardize",
+    "/rest/rtms_trade"
+  ],
+  "expectedFirstParams": {
+    "address": "서울 강남구 역삼동 808"
+  }
+}

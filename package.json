@@ -1,0 +1,25 @@
+{
+  "name": "apick-skill-property-brief",
+  "version": "1.0.0",
+  "description": "부동산 입지·시세 브리프 스킬 — 주소를 표준화하고 해당 지역의 월 실거래가 중위값과 거래 건수를 함께 보여 줍니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "skill-property-brief": "bin/skill-property-brief.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/skill-property-brief.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "claude-skill",
+    "realestate"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}

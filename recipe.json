@@ -1,0 +1,78 @@
+{
+  "id": "apick-skill-property-brief",
+  "bin": "skill-property-brief",
+  "title": "부동산 입지·시세 브리프 스킬",
+  "description": "주소를 표준화하고 해당 지역의 월 실거래가 중위값과 거래 건수를 함께 보여 줍니다.",
+  "usage": "<파일.csv|값...>",
+  "input": {
+    "type": "csv",
+    "column": "주소",
+    "alias": [],
+    "normalize": "trim"
+  },
+  "options": [
+    {
+      "name": "month",
+      "help": "계약월 YYYYMM",
+      "required": true,
+      "normalize": "yyyymm"
+    }
+  ],
+  "steps": [
+    {
+      "id": "std",
+      "endpoint": "/rest/geo_standardize",
+      "params": {
+        "address": "{input}"
+      }
+    },
+    {
+      "id": "trade",
+      "endpoint": "/rest/rtms_trade",
+      "params": {
+        "lawdCd": "{@std:codes.lawdCd}",
+        "dealYmd": "{opt.month}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "시군구",
+      "path": [
+        "normalized.sigungu"
+      ],
+      "step": "std"
+    },
+    {
+      "name": "시군구코드",
+      "path": [
+        "codes.lawdCd"
+      ],
+      "step": "std"
+    },
+    {
+      "name": "거래 수",
+      "path": [
+        "summary.total"
+      ],
+      "step": "trade",
+      "fmt": "num"
+    },
+    {
+      "name": "중위 거래가",
+      "path": [
+        "summary.median_amount"
+      ],
+      "step": "trade",
+      "fmt": "won"
+    },
+    {
+      "name": "㎡당 중위가",
+      "path": [
+        "summary.median_price_per_sqm"
+      ],
+      "step": "trade",
+      "fmt": "won"
+    }
+  ]
+}
